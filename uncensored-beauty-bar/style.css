@@ -263,7 +263,7 @@ footer{padding-bottom:150px}
 @media(prefers-reduced-motion:reduce){.dot .ic,.dot .ic *,nav a .ic,.chip .ic,.btn .ic{animation:none!important}nav .btn,.bar,.fade,.said blockquote{transition:none!important}.book::after,.book:hover .ic{animation:none}.lit{animation:none}html{scroll-behavior:auto}}
 
 @media(max-width:600px){
-.hero{--p:max(56vw,min(97vw,100svh - 252px));min-height:0;padding-top:var(--p)}
+.hero{--p:max(56vw,min(112vw,100svh - 270px));min-height:0;padding-top:var(--p)}
 .hero>img{top:0;height:calc(var(--p)*1.052);object-position:58% 0}
 .hero::after{background:linear-gradient(#180210e6,#180210b8 50px,#18021000 120px),radial-gradient(66vw calc(var(--p)*.567) at 50% calc(var(--p)*.485),#30041b00 46%,#30041b2e 57%,#30041b7a 68%,#30041bc4 79%,#30041bf0 90%,#30041b 100%,#12020b 190%)}
 }
@@ -350,3 +350,5 @@ background:repeating-conic-gradient(from 4deg at 100% 100%,#8f5be02e 0 5deg,#000
 .by.open .mine{opacity:1;translate:none;visibility:visible}
 @media(prefers-reduced-motion:reduce){.by *{transition:none!important}}
 .by .own{cursor:pointer}
+/* phones: headline and welcome line a little bigger, so there is no empty band above the booking button */
+@media(max-width:600px) and (min-height:620px){.hello h1{font-size:min(8.9vw,42px)}.hello p{font-size:18px;line-height:1.5;margin-top:12px}}
