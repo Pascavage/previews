@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>No One Died memes</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="No One Died memes">
+<meta property="og:description" content="8 memes to promote the film, in vertical and square">
+<meta property="og:image" content="https://previews.joep.design/wing-bowl-memes/m/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0b0b;color:#f6f1ee;color-scheme:dark;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:600 16px Archivo,system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{background:#f6f1ee;padding:22px 16px 18px;text-align:center}
+header img{width:min(380px,82vw);height:auto;display:block;margin:auto}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{position:sticky;top:0;z-index:2;background:#a81200;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+nav div{display:flex}
+nav button{min-height:44px;padding:0 14px;border-radius:22px}
+nav button[aria-pressed=true]{background:#fff;color:#8c0f00}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:800px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+main button{padding:0;display:block;width:100%;border-radius:8px;overflow:hidden;background:#1c1817}
+main img,main video{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#000;color:#fff}
+dialog[open]{display:flex;flex-direction:column}
+#big{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#big>*{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+footer{display:flex;justify-content:space-between;align-items:center;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#a81200}
+footer button{min-height:44px;padding:0 14px}
+#cnt{font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><img src="m/logo.png" alt="No One Died: The Wing Bowl Story" width="759" height="314"><h1>Meme preview</h1></header>
+<nav aria-label="Version"><div id="shape"><button data-v="v">Vertical</button><button data-v="s">Square</button></div><div id="kind"><button data-v="mp4">Video</button><button data-v="gif">GIF</button><button data-v="jpg">Still</button></div></nav>
+<main id="grid"></main>
+<dialog id="dlg" aria-label="Full screen meme"><div id="big"></div><footer><button id="prev">Previous</button><span id="cnt"></span><button id="next">Next</button><button id="close">Close</button></footer></dialog>
+<script>{
+const N=["Cactus guy","Puke guy","Topless guy","Two dancers","Football dancer","Ric Flair","Light saber guy","Watermelon guy"],$=i=>document.getElementById(i);
+let st={shape:"v",kind:"mp4"},cur=0;
+const src=(i,k)=>`m/${st.shape}0${i+1}.${k}`;
+const media=i=>st.kind=="mp4"?`<video src="${src(i,"mp4")}" poster="${src(i,"jpg")}" muted loop autoplay playsinline aria-label="${N[i]}"></video>`:`<img src="${src(i,st.kind)}" alt="${N[i]}">`;
+const play=r=>r.querySelectorAll("video").forEach(v=>{v.muted=true;v.play().catch(()=>{})});
+function draw(){for(const g of["shape","kind"])$(g).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==st[g]));
+$("grid").style.setProperty("--r",st.shape=="v"?"9/16":"1");$("grid").innerHTML=N.map((n,i)=>`<button data-i="${i}" aria-label="Open ${n}">${media(i)}</button>`).join("");play($("grid"))}
+function show(i){cur=(i+8)%8;$("big").innerHTML=media(cur);$("cnt").textContent=`${cur+1} of 8`;play($("big"))}
+for(const g of["shape","kind"])$(g).addEventListener("click",e=>{const b=e.target.closest("button");if(b){st[g]=b.dataset.v;draw()}});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("dlg").showModal();show(+b.dataset.i)}});
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);$("close").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("close",()=>{$("big").innerHTML="";play($("grid"))});
+addEventListener("keydown",e=>{if($("dlg").open){if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)}});
+let x0=0;$("big").addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});$("big").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+draw()}</script></body></html>
